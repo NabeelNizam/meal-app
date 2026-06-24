@@ -1,8 +1,8 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import Navbar from "./components/Navbar"
-import Footer from "./components/Footer"
+import Navbar from "../components/layouts/Navbar"
+import Footer from "../components/layouts/Footer"
 
 
 export default function LayoutWrapper({
@@ -21,7 +21,7 @@ export default function LayoutWrapper({
   return (
     <>
       {!isDisabled && <Navbar />}
-      <main>{children}</main>
+      <div>{children}</div>
       {!isDisabled && <Footer />}
     </>
   )

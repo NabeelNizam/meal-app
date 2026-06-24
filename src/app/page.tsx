@@ -1,9 +1,9 @@
-import Image from "next/image";
-import Hero from "./sections/Hero"
+import HeroSection from "./sections/HeroSection";
+
 export default function Home() {
   return (
     <main>
-      <Hero />
+      <HeroSection />
     </main>
   );
 }
