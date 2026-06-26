@@ -4,7 +4,7 @@ import IngredientsSection from "./sections/IngredientsSection";
 
 export default function Home() {
   return (
-    <main className="pt-24 px-12">
+    <main className="pt-24 px-4 sm:px-6 lg:px-12">
       <HeroSection />
       <FoodSection />
       <IngredientsSection />
