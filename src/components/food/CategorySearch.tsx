@@ -28,7 +28,7 @@ export default function CategorySearch({
   }, [categories, keyword]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <label htmlFor="category-search" className="sr-only">
         Search Category
       </label>
@@ -39,7 +39,7 @@ export default function CategorySearch({
         value={keyword}
         onChange={(event) => setKeyword(event.target.value)}
         placeholder="Search category, e.g. Beef, Chicken, Dessert"
-        className="w-full rounded-lg border border-black/10 bg-white px-5 py-4 text-base text-zinc-950 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-red-300 focus:ring-4 focus:ring-red-100"
+        className="w-full min-w-0 rounded-lg border border-black/10 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-red-300 focus:ring-4 focus:ring-red-100 sm:px-5 sm:py-4 sm:text-base"
       />
 
       <CategoryGrid categories={filteredCategories} />

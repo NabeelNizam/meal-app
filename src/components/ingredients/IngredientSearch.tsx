@@ -24,13 +24,13 @@ export default function IngredientSearch({
   }, [ingredients, keyword]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       <input
         type="search"
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
         placeholder="Search ingredients, e.g. Chicken, Garlic, Tomato..."
-        className="w-full rounded-xl border border-[#DDB892] bg-white px-5 py-4 shadow-sm outline-none transition focus:border-[#C86A3B] focus:ring-4 focus:ring-[#DDB892]/30"
+        className="w-full min-w-0 rounded-xl border border-[#DDB892] bg-white px-4 py-3 text-sm shadow-sm outline-none transition focus:border-[#C86A3B] focus:ring-4 focus:ring-[#DDB892]/30 sm:px-5 sm:py-4 sm:text-base"
       />
 
       <IngredientGrid ingredients={filteredIngredients} />

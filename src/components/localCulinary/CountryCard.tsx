@@ -7,9 +7,9 @@ type CountryCardProps = {
 
 function CountryCardContent({ country }: CountryCardProps) {
   return (
-    <article className="flex h-full flex-col p-8">
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="font-serif text-[2.6rem] leading-none text-[#2F241F] transition-colors duration-300 group-hover:text-[#C86A3B]">
+    <article className="flex h-full min-w-0 flex-col p-6 sm:p-8">
+      <div className="flex min-w-0 flex-col items-start gap-4 xl:flex-row xl:justify-between">
+        <h3 className="break-words font-serif text-3xl leading-none text-[#2F241F] transition-colors duration-300 group-hover:text-[#C86A3B] sm:text-4xl xl:text-[2.6rem]">
           {country.name}
         </h3>
 
@@ -18,15 +18,15 @@ function CountryCardContent({ country }: CountryCardProps) {
         </span>
       </div>
 
-      <p className="mt-10 max-w-[250px] text-lg leading-9 text-[#5B4A42]">
+      <p className="mt-8 max-w-none text-base leading-7 text-[#5B4A42] sm:mt-10 sm:text-lg sm:leading-9 xl:max-w-[250px]">
         Discover authentic traditional dishes from{" "}
         <span className="font-semibold text-[#2F241F]">
           {country.name}
         </span>.
       </p>
 
-      <div className="mt-auto ">
-        <span className="text-xl font-semibold text-[#C86A3B] transition-colors duration-300 group-hover:text-[#A34F28]">
+      <div className="mt-auto">
+        <span className="text-base font-semibold text-[#C86A3B] transition-colors duration-300 group-hover:text-[#A34F28] sm:text-xl">
           Browse recipes →
         </span>
       </div>
@@ -36,7 +36,7 @@ function CountryCardContent({ country }: CountryCardProps) {
 
 export default function CountryCard({ country }: CountryCardProps) {
   const cardClassName =
-    "group flex h-full overflow-hidden rounded-[32px] border border-[#DDB892] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
+    "group flex h-full min-w-0 overflow-hidden rounded-[32px] border border-[#DDB892] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
 
   if (!country.hasMeals) {
     return (
