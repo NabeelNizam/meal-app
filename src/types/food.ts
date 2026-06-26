@@ -20,6 +20,10 @@ export type MealDetail = MealSummary & {
   [key: `strMeasure${number}`]: string | null;
 };
 
+export type MealArea = {
+  strArea: string;
+};
+
 export type RecipeIngredient = {
   ingredient: string;
   measure: string;

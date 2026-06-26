@@ -68,21 +68,6 @@ export default async function RecipePage({ params }: RecipePageProps) {
           <span className="font-semibold text-zinc-950">{meal.strMeal}</span>
         </nav>
 
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href={`/food/${encodeURIComponent(category)}`}
-            className="inline-flex items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 transition hover:border-red-200 hover:text-red-500"
-          >
-            Back to {category} meals
-          </Link>
-          <Link
-            href="/food"
-            className="inline-flex items-center justify-center rounded-lg bg-red-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-600"
-          >
-            All foods
-          </Link>
-        </div>
-
         <RecipeHero meal={meal} />
       </section>
 
