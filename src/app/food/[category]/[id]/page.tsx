@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import IngredientsList from "@/components/food/IngredientsList";
 import InstructionsSection from "@/components/food/InstructionsSection";
 import RecipeHero from "@/components/food/RecipeHero";
-import VideoTutorial from "@/components/food/VideoTutorial";
+
 import { getMealById, getRecipeIngredients } from "@/services/food.service";
 
 type RecipePageProps = {
@@ -74,7 +74,7 @@ export default async function RecipePage({ params }: RecipePageProps) {
       <section className="mx-auto grid max-w-7xl gap-10 px-6 pb-16 md:px-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="space-y-10">
           <IngredientsList ingredients={ingredients} />
-          <VideoTutorial youtubeUrl={meal.strYoutube} />
+          
         </div>
         <InstructionsSection instructions={meal.strInstructions} />
       </section>

@@ -16,27 +16,23 @@ function getYouTubeId(url: string) {
   }
 }
 
-export default function VideoTutorial({ youtubeUrl }: VideoTutorialProps) {
+export default function VideoTutorial({
+  youtubeUrl,
+}: VideoTutorialProps) {
   const videoId = youtubeUrl ? getYouTubeId(youtubeUrl) : null;
 
+  if (!videoId) return null;
+
   return (
-    <section className="space-y-5">
-      <h2 className="text-2xl font-bold text-zinc-950">Tutorial Video</h2>
-      {videoId ? (
-        <div className="overflow-hidden rounded-lg border border-black/10 bg-black">
-          <iframe
-            src={`https://www.youtube.com/embed/${videoId}`}
-            title="Recipe tutorial video"
-            className="aspect-video w-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-      ) : (
-        <p className="rounded-lg border border-black/10 bg-white p-5 text-zinc-600">
-          Tutorial not available.
-        </p>
-      )}
+    <section>
+      <a
+        href={`https://youtu.be/${videoId}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-3 rounded-full bg-[#1F1714] px-7 py-4 font-semibold text-white transition hover:bg-[#2D221E]"
+      >
+        ▶ Watch Tutorial
+      </a>
     </section>
   );
 }

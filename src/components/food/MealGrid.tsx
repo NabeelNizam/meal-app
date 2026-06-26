@@ -8,7 +8,7 @@ type MealGridProps = {
 
 export default function MealGrid({ category, meals }: MealGridProps) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
       {meals.map((meal) => (
         <MealCard key={meal.idMeal} category={category} meal={meal} />
       ))}

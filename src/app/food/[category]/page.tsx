@@ -18,13 +18,16 @@ export async function generateMetadata({
 
   return {
     title: `${category} Meals`,
-    description: `Browse ${category} meals from TheMealDB.`,
+    description: `Browse ${category} recipes from around the world.`,
   };
 }
 
-export default async function CategoryPage({ params }: CategoryPageProps) {
+export default async function CategoryPage({
+  params,
+}: CategoryPageProps) {
   const { category: rawCategory } = await params;
   const category = decodeURIComponent(rawCategory);
+
   const meals = await getMealsByCategory(category);
 
   if (meals.length === 0) {
@@ -32,45 +35,66 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 pt-28">
-      <section className="bg-white px-6 py-10 md:px-10 md:py-14">
-        <div className="mx-auto max-w-7xl space-y-6">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-sm text-zinc-500"
-          >
-            <Link href="/" className="hover:text-red-500">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/food" className="hover:text-red-500">
-              Foods
-            </Link>
-            <span>/</span>
-            <span className="font-semibold text-zinc-950">{category}</span>
-          </nav>
+    <main className="min-h-screen pt-32">
+      <section className="mx-auto max-w-7xl px-8">
 
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-sm font-bold uppercase text-red-500">
-                Category
-              </p>
-              <h1 className="mt-2 text-4xl font-extrabold text-zinc-950 md:text-5xl">
-                {category} Meals
-              </h1>
-            </div>
-            <Link
-              href="/food"
-              className="inline-flex w-fit items-center justify-center rounded-lg border border-black/10 bg-white px-4 py-3 text-sm font-semibold text-zinc-950 transition hover:border-red-200 hover:text-red-500"
-            >
-              Back to all foods
-            </Link>
+        <nav className="flex items-center gap-3 text-sm text-[#5B4A42]">
+          <Link href="/" className="hover:text-[#C86A3B]">
+            Home
+          </Link>
+
+          <span>/</span>
+
+          <Link href="/food" className="hover:text-[#C86A3B]">
+            Foods
+          </Link>
+
+          <span>/</span>
+
+          <span className="font-semibold text-[#2F241F]">
+            {category}
+          </span>
+        </nav>
+
+        <div className="mt-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+
+          <div className="max-w-2xl">
+
+            <h1 className="font-serif text-6xl text-[#2F241F] md:text-7xl">
+              {category} Meals
+            </h1>
+
+            <p className="mt-6 max-w-xl text-xl leading-10 text-[#5B4A42]">
+              Browse every recipe in the <strong>{category}</strong> category,
+              from comforting classics to modern favorites that you can cook at
+              home.
+            </p>
+
           </div>
+
         </div>
+
+        <div className="mt-12 h-px bg-[#DDB892]/50" />
+
+        <div className="flex items-center justify-between py-7">
+
+          <Link
+            href="/food"
+            className="font-semibold text-[#5B4A42] transition hover:text-[#C86A3B]"
+          >
+            ← Back to all categories
+          </Link>
+        </div>
+
+        <div className="h-px bg-[#DDB892]/50" />
+
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-12 md:px-10 md:py-16">
-        <MealGrid category={category} meals={meals} />
+      <section className="mx-auto max-w-7xl px-8 py-12">
+        <MealGrid
+          category={category}
+          meals={meals}
+        />
       </section>
     </main>
   );

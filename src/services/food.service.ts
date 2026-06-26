@@ -29,11 +29,28 @@ export async function getMealsByCategory(
   category: string
 ): Promise<MealSummary[]> {
   const encodedCategory = encodeURIComponent(category);
+
   const data = await fetchMealDb<{ meals: MealSummary[] | null }>(
     `/filter.php?c=${encodedCategory}`
   );
 
-  return data.meals ?? [];
+  if (!data.meals) {
+    return [];
+  }
+
+  const meals = await Promise.all(
+    data.meals.map(async (meal) => {
+      const detail = await getMealById(meal.idMeal);
+
+      return {
+        ...meal,
+        strCategory: detail?.strCategory,
+        strArea: detail?.strArea,
+      };
+    })
+  );
+
+  return meals;
 }
 
 export async function getMealById(id: string): Promise<MealDetail | null> {

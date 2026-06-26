@@ -1,37 +1,40 @@
 import Image from "next/image";
-import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-6 py-24 text-white sm:px-8 lg:px-16"
-    >
+    <section className="relative mt-12 h-[85vh] overflow-hidden rounded-[32px] text-white">
       <Image
-        src="/img/herobg.png"
+        src="/img/hero.png"
         alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover object-center"
+        className="object-cover scale-110"
       />
 
-      <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/55" />
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center text-center">
-        <h1
-          id="hero-heading"
-          className="max-w-4xl text-balance text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl"
-        >
-          Frontend page that displayed a foods each category and local culinary
-        </h1>
+      <div className="relative z-10 flex h-full items-center">
+        <div className="max-w-2xl px-8 md:px-14 lg:px-20">
+          <h1 className="font-serif text-5xl leading-[0.95] md:text-6xl lg:text-7xl">
+            Explore the
+            <br />
+            <span className="italic text-orange-300">
+              World
+            </span>
+            , one
+            <br />
+            dish at a
+            <br />
+            time.
+          </h1>
 
-        <Link
-          href="/food"
-          className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 text-base font-semibold text-black shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-red-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black/50"
-        >
-          See All Food
-        </Link>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-neutral-200">
+            Discover foods from around the globe, browse ingredients,
+            and explore local culinary traditions all in one place.
+          </p>
+
+        </div>
       </div>
     </section>
   );

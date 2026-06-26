@@ -7,9 +7,12 @@ type CategoryGridProps = {
 
 export default function CategoryGrid({ categories }: CategoryGridProps) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
       {categories.map((category) => (
-        <CategoryCard key={category.idCategory} category={category} />
+        <CategoryCard
+          key={category.idCategory}
+          category={category}
+        />
       ))}
     </div>
   );

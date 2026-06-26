@@ -5,17 +5,39 @@ type InstructionsSectionProps = {
 export default function InstructionsSection({
   instructions,
 }: InstructionsSectionProps) {
-  const paragraphs = instructions
+  const steps = instructions
     .split(/\r?\n/)
-    .map((paragraph) => paragraph.trim())
+    .map((step) => step.trim())
     .filter(Boolean);
 
   return (
-    <section className="space-y-5">
-      <h2 className="text-2xl font-bold text-zinc-950">Instructions</h2>
-      <div className="space-y-4 rounded-lg border border-black/10 bg-white p-5 text-base leading-8 text-zinc-700 md:p-6">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+    <section>
+      <div className="mb-8 flex items-center justify-between">
+        <h2 className="font-serif text-4xl text-[#2F241F]">
+          Instructions
+        </h2>
+
+        <span className="rounded-full bg-[#F5E7D6] px-4 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#A17858]">
+          {steps.length} Steps
+        </span>
+      </div>
+
+      <div className="space-y-8">
+        {steps.map((step, index) => (
+          <div
+            key={index}
+            className="flex gap-6 border-b border-dashed border-[#DDB892] pb-8 last:border-none"
+          >
+            <div className="min-w-[60px]">
+              <span className="font-serif text-4xl italic text-[#C86A3B]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <p className="leading-8 text-[#5B4A42]">
+              {step}
+            </p>
+          </div>
         ))}
       </div>
     </section>

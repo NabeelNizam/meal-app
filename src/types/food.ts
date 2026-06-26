@@ -9,8 +9,9 @@ export type MealSummary = {
   idMeal: string;
   strMeal: string;
   strMealThumb: string;
+  strCategory?: string;
+  strArea?: string;
 };
-
 export type MealDetail = MealSummary & {
   strCategory: string;
   strArea: string;
@@ -18,10 +19,6 @@ export type MealDetail = MealSummary & {
   strYoutube: string | null;
   [key: `strIngredient${number}`]: string | null;
   [key: `strMeasure${number}`]: string | null;
-};
-
-export type MealArea = {
-  strArea: string;
 };
 
 export type RecipeIngredient = {
