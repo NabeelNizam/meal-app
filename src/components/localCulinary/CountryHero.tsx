@@ -7,7 +7,7 @@ type CountryHeroProps = {
 export default function CountryHero({ country }: CountryHeroProps) {
   return (
     <section className="mx-auto max-w-7xl px-8 pt-32">
-      {/* Breadcrumb */}
+      
       <nav className="flex items-center gap-3 text-sm text-[#5B4A42]">
         <Link
           href="/"
@@ -32,7 +32,7 @@ export default function CountryHero({ country }: CountryHeroProps) {
         </span>
       </nav>
 
-      {/* Hero */}
+      
       <div className="mt-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <h1 className="font-serif text-6xl text-[#2F241F] md:text-7xl">

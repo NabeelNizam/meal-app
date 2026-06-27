@@ -38,7 +38,7 @@ export default async function CountryPage({
     <main className="min-h-screen pt-32">
       <section className="mx-auto max-w-7xl px-8">
 
-        {/* Breadcrumb */}
+        
         <nav className="flex items-center gap-3 text-sm text-[#5B4A42]">
           <Link
             href="/"
@@ -63,7 +63,7 @@ export default async function CountryPage({
           </span>
         </nav>
 
-        {/* Hero */}
+        
         <div className="mt-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
 
           <div className="max-w-2xl">
@@ -83,10 +83,10 @@ export default async function CountryPage({
 
         </div>
 
-        {/* Divider */}
+        
         <div className="mt-12 h-px bg-[#DDB892]/50" />
 
-        {/* Back */}
+        
         <div className="flex items-center justify-between py-7">
 
           <Link
@@ -98,12 +98,12 @@ export default async function CountryPage({
 
         </div>
 
-        {/* Divider */}
+        
         <div className="h-px bg-[#DDB892]/50" />
 
       </section>
 
-      {/* Meals */}
+      
       <section className="mx-auto max-w-7xl px-8 py-12">
         <CountryMealGrid meals={meals} />
       </section>

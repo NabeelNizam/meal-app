@@ -7,7 +7,7 @@ export default async function LocalCulinaryPage() {
 
   return (
     <main className="min-h-screen mt-24 px-4 sm:mt-28 sm:px-6 lg:mt-32 lg:px-24">
-      {/* Hero */}
+      
       <section className="relative mt-8 h-[64vh] min-h-[420px] overflow-hidden rounded-[32px] text-white sm:h-[70vh] lg:mt-12 lg:h-[85vh]">
         <Image
           src="/img/countryhero.png"
@@ -39,10 +39,10 @@ export default async function LocalCulinaryPage() {
         </div>
       </section>
 
-      {/* Divider */}
+      
       <div className="my-10 h-px bg-black/20 sm:my-12 lg:my-16" />
 
-      {/* Countries */}
+      
       <section className="mx-auto max-w-7xl px-0 py-10 sm:px-6 sm:py-14 md:px-10 md:py-20">
         <div className="mb-8 flex flex-col items-center gap-2">
           <h2 className="text-center text-2xl font-bold text-zinc-950 sm:text-3xl">

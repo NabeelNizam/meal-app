@@ -19,7 +19,7 @@ export default function IngredientCard({ ingredient }: IngredientCardProps) {
       href={`/ingredients/${encodeURIComponent(name)}`}
       className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[28px] border border-[#DDB892] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
     >
-      {/* Image */}
+      
       <div className="relative h-44 overflow-hidden border-b border-[#DDB892]/40 bg-[#F8F4EE] sm:h-52">
         <Image
           src={getIngredientImageUrl(name)}
@@ -30,7 +30,7 @@ export default function IngredientCard({ ingredient }: IngredientCardProps) {
         />
       </div>
 
-      {/* Content */}
+      
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h2 className="break-words font-serif text-2xl text-[#2F241F] lg:text-3xl">
           {name}
