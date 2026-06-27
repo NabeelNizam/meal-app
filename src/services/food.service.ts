@@ -38,19 +38,7 @@ export async function getMealsByCategory(
     return [];
   }
 
-  const meals = await Promise.all(
-    data.meals.map(async (meal) => {
-      const detail = await getMealById(meal.idMeal);
-
-      return {
-        ...meal,
-        strCategory: detail?.strCategory,
-        strArea: detail?.strArea,
-      };
-    })
-  );
-
-  return meals;
+  return data.meals;
 }
 
 export async function getMealById(id: string): Promise<MealDetail | null> {
