@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import CountryMealGrid from "@/components/localCulinary/CountryMealGrid";
 import { getMealsByCountry } from "@/services/localCulinary.service";
 
+export const dynamic = "force-dynamic";
+
 type CountryPageProps = {
   params: Promise<{
     country: string;

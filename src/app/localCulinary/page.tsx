@@ -2,6 +2,8 @@ import Image from "next/image";
 import CountrySearch from "@/components/localCulinary/CountrySearch";
 import { getCountries } from "@/services/localCulinary.service";
 
+export const dynamic = "force-dynamic";
+
 export default async function LocalCulinaryPage() {
   const countries = await getCountries();
 
